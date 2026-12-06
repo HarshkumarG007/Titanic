@@ -1,0 +1,19 @@
+# Python & Cache Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Runtime / Framework Artifacts
+catboost_info/
+
+# Credentials & Environment Files (Never Commit Secrets)
+.env
+.env.*
+kaggle.json
+access_token
+*.pem
+*.key

@@ -1,0 +1,69 @@
+# Development Roadmap — Titanic Survival Prediction
+
+> **Execution Rule:** Complete **one authorized task at a time** upon explicit user instruction. Do not autonomously execute future pending tasks.
+
+Status Legend: `[x]` `COMPLETED` | `[ ]` `NOT STARTED` | `IN PROGRESS` | `BLOCKED`
+
+---
+
+## Phase 1: Project Understanding & Repository Discovery
+* [x] `COMPLETED` Inspect workspace files, CSV schemas, Python environment, and Git status (`C:\Users\Lenovo\Downloads\titanic`).
+* [x] `COMPLETED` Resolve scope conflict (`titanic` confirmed as sole target project in this directory).
+
+## Phase 2: Requirements & Documentation Foundation
+* [x] `COMPLETED` Create `docs/PRD.md`, `docs/architecture.md`, `docs/rules.md`, `docs/design.md`, `docs/task.md`, and `docs/memory.md`.
+* [x] `COMPLETED` Create `docs/data_card.md`, `docs/decisions.md`, `docs/deployment.md`, `docs/methodology.md`, `docs/security.md`, and `docs/testing.md`.
+* [x] `COMPLETED` Update `README.md` with documentation index and exact runtime versions without modifying code.
+
+## Phase 3: Architecture & Environment Hygiene
+* [x] `COMPLETED` **(P1)** Pin verified runtime and dev dependencies in `requirements.txt` (`pandas`, `numpy`, `scikit-learn`, `lightgbm`, `xgboost`, `catboost`, `matplotlib`, `seaborn`, `kaggle`, `pytest`, `ruff`, `mypy`).
+* [x] `COMPLETED` **(P1)** Initialize Git repository (`git init`) and add `.gitignore` (excluding `catboost_info/`, `__pycache__/`, `.ipynb_checkpoints/`, `.pytest_cache/`, credentials). *(Changes remain unstaged/uncommitted per Git safety rules unless user requests a commit.)*
+* [x] `COMPLETED` **(P1)** Suppress `catboost_info/` root directory creation (`allow_writing_files=False`) in `titanic_pipeline.py` and `titanic_master_notebook.ipynb` and remove transient `catboost_info/` directory.
+
+## Phase 4: Data Understanding & Exploration (Implemented Baseline Audit)
+* [x] `COMPLETED` Verify dataset shapes (`train`: `891×12`, `test`: `418×11`), missingness counts, duplicate checks (`0` duplicates), and survival rates (`38.38%`).
+
+## Phase 5: Data Preprocessing (Implemented Baseline Audit)
+* [x] `COMPLETED` Implement leak-free `ColumnTransformer` preprocessing (`SimpleImputer`, `StandardScaler`, `OneHotEncoder`) inside fold loops in `titanic_pipeline.py` and `titanic_master_notebook.ipynb`.
+
+## Phase 6: Exploratory Data Analysis (Implemented Baseline Audit)
+* [x] `COMPLETED` Implement `run_eda_stage` producing 4 diagnostic PNG charts (`outputs/eda_plots/01`–`04`) and `outputs/eda_summary.md`.
+
+## Phase 7: Feature Engineering (Implemented Baseline Audit)
+* [x] `COMPLETED` Implement `TitanicFeatureEngineer` (`Title`, fold-safe `Age`/`Fare` imputation, `FarePerPerson`, `FamilyGroup`, `Deck`, and Leave-One-Out `PeerWCG_Rate` with Laplace smoothing).
+
+## Phase 8: Baseline Model Development (Implemented Baseline Audit)
+* [x] `COMPLETED` Implement `run_baseline_stage` (`LogisticRegression` `0.8024` 10-fold, `RandomForest` `0.8305` 10-fold) and export `outputs/submission_baseline.csv`.
+
+## Phase 9: Model Evaluation & Benchmarking (Implemented Baseline Audit)
+* [x] `COMPLETED` Benchmark 8 model families + soft-vote ensembles (`All-8 Diverse Soft-Vote` achieving **`0.8507`** Acc, **`0.8946`** AUC, **`0.3653`** LogLoss) and save diagnostic plots `05`–`06`.
+
+## Phase 10: Model Optimization & Repeated-CV Verification
+* [x] `COMPLETED` **(P2)** Benchmark `Routed Regime Ensemble + TicketPrefixKey` (`NameLen` pruned, `gate_wcb_only=True`) across `3×10-fold` Repeated Stratified CV (**`0.8575`**, `LL = 0.3583`), `10-fold` Stratified CV (**`0.8586`**, `LL = 0.3595`), and `10-fold GroupKFold(Ticket)` (**`0.8272`**).
+
+## Phase 11: Code Sharing & Script-Notebook Parity
+* [x] `COMPLETED` **(P2)** Execute both `titanic_pipeline.py` and `titanic_master_notebook.ipynb` end-to-end and verify exact `submission.csv` == `outputs/submission_final.csv` parity via automated test.
+
+## Phase 12: Testing & Validation (`pytest` Suite)
+* [x] `COMPLETED` **(P1)** Create `tests/test_titanic_pipeline.py` and verify `4/4` `pytest` tests passing (data contracts, edge cases, LOO zero-leakage invariance proof, and submission parity).
+
+## Phase 13: Security & Code Quality Review
+* [x] `COMPLETED` **(P2)** Pass `python -m ruff check titanic_pipeline.py tests/` (`0` issues), `python -m mypy titanic_pipeline.py --ignore-missing-imports` (`0` issues), and zero-secret repository scan.
+
+## Phase 14: Deployment & Kaggle Submission
+* [x] `COMPLETED` **(P1)** Install `kaggle==2.2.5`, configure `%USERPROFILE%\.kaggle\access_token` outside repository, submit verified `submission.csv` (`Submission ref: 59456417` $\rightarrow$ `0.78468`), and establish CLI submission workflow.
+
+## Phase 15: Monitoring & Iteration
+* [x] `COMPLETED` **(P2)** Conduct CV-vs-LB generalization analysis (`StratifiedKFold` vs `GroupKFold(Ticket)`), prune `NameLen`, gate `PeerWCG_Rate` to `WomanOrBoy`, add `TicketPrefixKey` fallback, implement `Routed Regime Ensemble` (`ADR-006`), and submit `ref: 59457892` achieving **`0.79186`** Public LB (`+0.02871` vs prior `0.76315`).
+
+## Phase 16: Elite Deep EDA, Statistical Investigation & Storytelling (`src/eda/`)
+* [x] `COMPLETED` **(Stage 1)** Discovery & Planning: Audited repository, verified installed statistical/visualization stack, and defined non-destructive `src/eda/` + `reports/` architecture.
+* [x] `COMPLETED` **(Stage 2)** Analytical Foundation: Built `src/eda/data_quality.py`, generated figures `01`–`03`, wrote `reports/findings/01_data_quality_and_univariate_report.md`, and verified `tests/test_eda_data_quality.py`.
+* [x] `COMPLETED` **(Stage 3)** Relationship Investigation: Built `src/eda/relationship_analysis.py` (Cramér's V, Odds Ratios, 2,000x Bootstrap CIs, BH-FDR, VIF, CMH stratification), generated figures `04`–`07`, wrote report `02`, and verified `tests/test_eda_relationships.py`.
+* [x] `COMPLETED` **(Stage 4)** Advanced Discovery: Built `src/eda/multivariate_discovery.py` (`LOWESS it=0`, Mutual Information, Class-3 Fare paradox resolution, PCA/K-Means `ARI=0.9875`, NetworkX ticket homophily `p=0.0000`, OOF GB SHAP), generated figures `08`–`10`, wrote report `03`, and verified `tests/test_eda_advanced.py`.
+* [x] `COMPLETED` **(Stage 5)** Interactive Exploration & Storytelling: Built `src/eda/interactive_and_story.py`, created 3 offline Plotly HTML dashboards (`reports/interactive/01`–`03`), synthesis reports `04`–`05`, executed `notebooks/titanic_deep_eda.ipynb`, and verified `tests/test_eda_stage5.py`.
+* [x] `COMPLETED` **(Stage 6)** Critical QA & Docs Sync: Audited cross-artifact consistency, verified `12/12` `pytest`, `0` `ruff`, and `0` `mypy` errors, and synchronized `docs/` + `README.md`.
+
+## Phase 17: ML Handoff Hypothesis Testing (Controlled Ablations)
+* [x] `COMPLETED` Evaluated VIF pruning (`H1`), EDA domain interactions (`H2`–`H3`), `Core-6` orthogonal blend (`H4`), peer smoothing `alpha=4.0` (`H5`), and OOF logistic stacking across `10f`, `3×10`, and `SGKF10` without modifying `titanic_pipeline.py` or `submission.csv` (documented in `reports/findings/06_ml_handoff_ablation_benchmark.md`).
+* [ ] `NOT STARTED` **(Optional Future)** Promote `H4 Core-6` calibration blend into `titanic_pipeline.py` for an auxiliary Kaggle submission, or create an initial Git commit once authorized by the user.
