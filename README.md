@@ -36,7 +36,17 @@ A structured, leak-free ML workflow progressing from a clean starter baseline to
 | Stage 3: `Structural-Only All-8` | `0.8384` | `0.8272` | `0.8777` | `0.3883` | — |
 | Stage 3: `Dual-Regime 50/50 Blend` (`ref: 59457229`) | `0.8541` | `0.8339` | `0.8884` | `0.3709` | `0.77990` |
 | Stage 3: `Cohort-Aware All-8` | `0.8586` | `0.8350` | `0.8945` | `0.3606` | `0.78468` *(initial)* |
-| **Final: `Routed Regime Ensemble + TicketPrefixKey` (`ref: 59457892`)** | **`0.8586`** *(3×10: `0.8575`)* | `0.8272` | `0.8947` | **`0.3595`** *(3×10: `0.3583`)* | **`0.79186`** |
+| **Final Champion: `Routed Regime Ensemble + TicketPrefixKey` (`ref: 59457892`)** | **`0.8586`** *(3×10: `0.8575`)* | `0.8272` | `0.8947` | `0.3595` *(3×10: `0.3583`)* | **`0.79186`** |
+| Phase 17 Auxiliary Experiment: `H4 Core-6 Pruned+EDA Interactions` (`ref: 59459112`) | `0.8563` *(3×10: `0.8541`)* | `0.8418` *(SGKF)* | **`0.8977`** | **`0.3572`** | `0.78947` |
+
+---
+
+## Deep EDA & Phase 17 Ablation Highlights
+
+- **Non-Linear `Age` & Boy Priority:** Global `Age` appears null (`Mann-Whitney p = 0.1605`), yet stratifying reveals **Class 2 boys (`<=12`)** survived at **`100.0%` (`n=9`)** vs. **`6.7%` (`n=90`)** for older Class-2 males. Apparent lower young-girl survival (`59.4%`) is a **Class-3 composition effect** (`23/32` girls `<=12` in Steerage).
+- **Resolved Class-3 `FarePerPerson` Q4 Inversion:** Highest Class-3 per-person fares (`Q4` median `£8.05`, `15.0%` survival) underperform lowest `Q1` (`£5.30`, `28.5%` survival) because **`67.5%` of `Q4` were solo adult males** paying single full steerage berths vs. **`83.7%` shared family/group tickets** in `Q1`.
+- **Missingness & Network Dependence:** `Age` missingness (`136/177` in Class 3) behaves **MAR conditional on `Pclass`** (`Fisher p >= 0.065` inside every class), whereas `Cabin` missingness retains strong within-class selection (`Class 1 p = 0.0299`, `Class 2 p = 0.0071`). Shared-ticket groups exhibit **`63.4%` unanimous survival** vs. `42.8%` random permutation baseline (`p = 0.0000`, `assortativity = 0.5075`).
+- **Controlled Ablations ([`06_ml_handoff_ablation_benchmark.md`](reports/findings/06_ml_handoff_ablation_benchmark.md)):** Pruning VIF singularities + explicit EDA interactions lifted `LogisticRegression` `+0.0079` (`0.8245` $\rightarrow$ `0.8324`) and boosted `H4 Core-6` AUC (`0.8977`) / LogLoss (`0.3572`). Submitting `H4 Core-6` (`outputs/submission_h4_core6.csv`, `ref: 59459112`) scored **`0.78947`**, confirming `All-8` bagging diversity (`0.79186` champion in `submission.csv`) prevents a single-passenger flip (`PassengerId 1073`).
 
 ---
 

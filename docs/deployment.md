@@ -47,6 +47,7 @@ Optional boosting imports (`lightgbm`, `xgboost`, `catboost`) still degrade grac
      python -m kaggle competitions submissions -c titanic
      ```
      *Submission History:*
+     * `ref: 59459112` (`2026-12-06 21:15:35`): Auxiliary `outputs/submission_h4_core6.csv` (`H4 Core-6 3×10 Bagged`, `AUC 0.8977`, `LL 0.3572`) $\rightarrow$ `0.78947` (`1` passenger diff vs `59457892` champion)
      * `ref: 59457892` (`2026-12-06 20:31:31`): `Routed Regime Ensemble + TicketPrefixKey` $\rightarrow$ **`0.79186`** Public LB (**Best**, `+0.02871` vs `0.76315`)
      * `ref: 59457552` (`2026-12-06 20:20:13`): `Routed Regime Ensemble` (without `TicketPrefixKey`) $\rightarrow$ `0.78468`
      * `ref: 59457229` (`2026-12-06 20:08:26`): `Dual-Regime 50/50 Blend` $\rightarrow$ `0.77990`
@@ -58,4 +59,4 @@ Optional boosting imports (`lightgbm`, `xgboost`, `catboost`) still degrade grac
 
 ## 8. Deployment Limitations
 * Not designed for real-time single-passenger HTTP inference (transductive `TicketGroupSize`/`CohortSize` maps assume full manifest batch access).
-* Kaggle CLI commands require network access (outside Standard Sandbox Mode) and daily submission quotas apply (`10/day`; `6` remaining on `2026-12-06`).
+* Kaggle CLI commands require network access (outside Standard Sandbox Mode) and daily submission quotas apply (`10/day`; `5` remaining on `2026-12-06`).

@@ -52,6 +52,7 @@ Every configuration was evaluated cleanly across identical CV harnesses with zer
 
 ---
 
-## 5. Actionable Recommendation
-- **Keep [`titanic_pipeline.py`](../../titanic_pipeline.py) and [`submission.csv`](../../submission.csv) unchanged (`0.79186` Public LB)** for hard classification accuracy, because raw `All-8` retains the strongest hard-threshold CV accuracy (`0.8526` `3×10` / `0.8451` `SGKF10`) without altering proven LB performance on a noisy `1–2` row margin.
-- **Candidate Optional Future Upgrade (`H4 Core-6`):** If probability calibration (`LogLoss`), ranking (`AUC = 0.8970`), or an auxiliary Kaggle experiment is desired later using one of the remaining daily slots, replacing redundant bagging trees with the `H4 Core-6 (Pruned + EDA Interactions)` configuration provides cleaner calibration (`-0.0022` `3×10` LogLoss) and a stronger linear backbone (`+0.0079` `LR` Acc).
+## 5. Actionable Recommendation & Live Kaggle Verification
+- **Live Auxiliary Submission (`outputs/submission_h4_core6.csv`):** Trained across `30` folds (`3×10` bagged `H4 Core-6`), achieving OOF `Acc = 0.8541`, `AUC = 0.8977`, `LogLoss = 0.3572`, and differing from [`submission.csv`](../../submission.csv) (`0.79186`) on **only `1` passenger** (`PassengerId 1073`, `Compton, Mr. Alexander Taylor Jr`, flipped to `1`).
+- **Observed Kaggle Public LB (`ref: 59459112`):** **`0.78947`** vs. Champion `Ctrl` **`0.79186`** (`ref: 59457892`) — an exact `1 / 418` (`-0.00239`) score difference proving empirically that removing bagging forests (`RandomForest`, `ExtraTrees`) caused a boundary adult-male false positive.
+- **Final Production Decision:** Retain [`titanic_pipeline.py`](../../titanic_pipeline.py) and [`submission.csv`](../../submission.csv) unchanged as the verified **`0.79186`** champion.

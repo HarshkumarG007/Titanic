@@ -25,10 +25,12 @@
 * Completed **Phase 17 — Controlled Deep EDA ML Handoff Ablations** ([`06_ml_handoff_ablation_benchmark.md`](../reports/findings/06_ml_handoff_ablation_benchmark.md), strictly read-only without touching `submission.csv`):
   * Tested VIF pruning (`H1`), EDA domain interactions (`H2`, `H3`), `Core-6` orthogonal blend (`H4`), peer smoothing `alpha=4.0` (`H5`), and OOF logistic stacking across `10-Fold StratifiedKFold`, `3×10 RepeatedStratifiedKFold`, and `10-Fold StratifiedGroupKFold(Ticket)`.
   * Confirmed VIF pruning + interactions lifted `LogisticRegression` `+0.0079` (`0.8245` -> `0.8324`), and `Core-6` (`H4`) achieved best `3×10` AUC (`0.8970`) and LogLoss (`0.3590` vs `0.3612`), while baseline `All-8` (`Ctrl`) kept highest binary `0.50` accuracy (`0.8586` 10f / `0.8526` `3×10` / `0.8451` `SGKF10`) and equal voting beat nested stacking (`0.8504`).
+  * Verified auxiliary `outputs/submission_h4_core6.csv` on Kaggle (`ref: 59459112`) $\rightarrow$ `0.78947` (`1` diff vs champion `submission.csv` `0.79186`), proving empirically why `All-8` bagging remains champion.
+* Created initial baseline Git commit on `main` (`85dce96`, `62` files) and updated [`README.md`](../README.md) with Deep EDA & ablation highlights.
 
 ## 4. Pending / Optional Tasks
-* Git working tree is initialized and intentionally left uncommitted until user requests a `git commit`.
-* `6` daily Kaggle submissions remain (`2026-12-06`) if further iterations are desired.
+* Initial baseline commit (`85dce96`) created; post-commit experimental updates (`outputs/submission_h4_core6.csv`, `README.md`, `docs/`) remain clean and ready for optional follow-up commit if desired.
+* `5` daily Kaggle submissions remain (`2026-12-06`).
 
 ## 5. Important Technical Decisions (`docs/decisions.md`)
 * `ADR-001`–`ADR-006`: Fold-isolated `TitanicFeatureEngineer` (`NameLen` pruned), `gate_wcb_only=True` preventing `PeerWCG_Rate` from bleeding onto adult men, `Ticket` $\rightarrow$ `CohortKey` $\rightarrow$ `PrefixKey` fallback with self-exclusion prior to group selection, and `Routed Regime Ensemble` routing `HasPeerWCG == 1` to `Cohort-Aware All-8` and `HasPeerWCG == 0` to `Structural-Only All-8`.

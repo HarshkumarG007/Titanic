@@ -66,4 +66,4 @@ Status Legend: `[x]` `COMPLETED` | `[ ]` `NOT STARTED` | `IN PROGRESS` | `BLOCKE
 
 ## Phase 17: ML Handoff Hypothesis Testing (Controlled Ablations)
 * [x] `COMPLETED` Evaluated VIF pruning (`H1`), EDA domain interactions (`H2`–`H3`), `Core-6` orthogonal blend (`H4`), peer smoothing `alpha=4.0` (`H5`), and OOF logistic stacking across `10f`, `3×10`, and `SGKF10` without modifying `titanic_pipeline.py` or `submission.csv` (documented in `reports/findings/06_ml_handoff_ablation_benchmark.md`).
-* [ ] `NOT STARTED` **(Optional Future)** Promote `H4 Core-6` calibration blend into `titanic_pipeline.py` for an auxiliary Kaggle submission, or create an initial Git commit once authorized by the user.
+* [x] `COMPLETED` Created initial baseline Git commit (`85dce96`, `62` files), submitted auxiliary `H4 Core-6` experiment (`outputs/submission_h4_core6.csv`, `ref: 59459112` $\rightarrow$ `0.78947` LB, preserving `0.79186` champion in `submission.csv`), and updated `README.md` + `docs/` with outcomes.
