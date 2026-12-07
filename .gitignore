@@ -9,10 +9,15 @@ __pycache__/
 
 # Runtime / Framework Artifacts
 catboost_info/
+node_modules/
+.next/
+web/out/
+*.tsbuildinfo
 
 # Credentials & Environment Files (Never Commit Secrets)
 .env
 .env.*
+!.env.example
 kaggle.json
 access_token
 *.pem

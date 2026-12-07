@@ -9,6 +9,11 @@ from src.eda.data_quality import (
     profile_structure,
     run_stage2_foundation,
 )
+from src.eda.export_web_archive import (
+    ARCHIVE_SCHEMA_VERSION,
+    build_web_archive_payload,
+    export_web_archive_json,
+)
 from src.eda.interactive_and_story import (
     build_interactive_age_fare_scatter,
     build_interactive_hierarchy_sunburst,
@@ -34,6 +39,7 @@ from src.eda.relationship_analysis import (
 )
 
 __all__ = [
+    "ARCHIVE_SCHEMA_VERSION",
     "analyze_ticket_network",
     "audit_duplicates_and_anomalies",
     "audit_missingness",
@@ -41,9 +47,11 @@ __all__ = [
     "build_interactive_age_fare_scatter",
     "build_interactive_hierarchy_sunburst",
     "build_interactive_ticket_network",
+    "build_web_archive_payload",
     "categorical_survival_inference",
     "compute_univariate_profiles",
     "evaluate_feature_candidates_and_ml",
+    "export_web_archive_json",
     "generate_stage2_figures",
     "generate_stage5_interactive",
     "investigate_nonlinear_and_fare_paradox",
