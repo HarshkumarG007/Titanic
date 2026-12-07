@@ -1,9 +1,9 @@
 # Data Card — Titanic Passenger Manifest Dataset
 
 ## 1. Dataset Origin & Source
-* **Origin:** Historical passenger manifest records from the RMS *Titanic* maiden voyage (April 1912), curated as the canonical binary classification benchmark dataset.
-* **Source:** Kaggle Competition — *Titanic - Machine Learning from Disaster* (`https://www.kaggle.com/competitions/titanic/data`).
-* **License & Terms:** Subject to Kaggle Competition Rules (Competition Use and Academic, Non-Commercial Use Only).
+* **Origin:** Historical passenger manifest records from the RMS *Titanic* maiden voyage (April 1912), adapted from the `titanic3` statistical dataset curated by **Thomas Cason** (University of Virginia) and **Prof. Frank E. Harrell Jr.** ([Vanderbilt Biostatistics](https://hbiostat.org/data/)) from *Encyclopedia Titanica* and Michael A. Findlay's passenger research in Eaton & Haas (*Titanic: Triumph and Tragedy*, 1994).
+* **Source & Competition Host:** **Will Cukierski (2012)**, Kaggle Competition — [*Titanic - Machine Learning from Disaster*](https://www.kaggle.com/competitions/titanic) (`https://www.kaggle.com/competitions/titanic/data`).
+* **License & Terms:** Competition datasets (`train.csv`, `test.csv`, `gender_submission.csv`) remain governed by [Kaggle Competition Rules & Terms of Use](https://www.kaggle.com/terms) (Competition, Educational, and Non-Commercial Use); original repository code, notebooks, and web visualizations are licensed separately under the root [`LICENSE`](../LICENSE) (**MIT License**).
 
 ## 2. Dataset Structure & Size
 | File | Dimensions | Size on Disk | `PassengerId` Range | Purpose |

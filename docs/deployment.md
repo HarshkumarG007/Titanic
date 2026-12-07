@@ -1,9 +1,15 @@
 # Deployment & Operations Guide — Titanic Survival Prediction
 
 ## 1. Deployment Strategy
-This project is a **batch prediction & competition pipeline** (no persistent web server or REST endpoint). It supports two primary execution targets:
-1. **Local Workstation Batch Run:** Executes [`titanic_pipeline.py`](../titanic_pipeline.py) to regenerate EDA reports, model diagnostics, and [`submission.csv`](../submission.csv), ready for Kaggle Web UI or CLI submission.
-2. **Kaggle Notebooks Kernel Execution:** Uploads [`titanic_master_notebook.ipynb`](../titanic_master_notebook.ipynb) directly to Kaggle, attaching the `titanic` dataset and outputting `/kaggle/working/submission.csv` for direct competition submission.
+This repository supports **two complementary targets**:
+1. **Batch ML & Competition Pipeline (`titanic_pipeline.py` & `titanic_master_notebook.ipynb`):** Regenerates EDA reports, model diagnostics, and [`submission.csv`](../submission.csv) (`0.79186` Public LB) locally or in Kaggle Notebooks (`/kaggle/input/titanic`, `/kaggle/working`).
+2. **The Atlantic Archive Web Application (`web/` — `Next.js 15` App Router, Vercel-Ready Configurable):** Serves Chapters `00–12` using split static JSON payloads (`src/data/atlantic_archive_core_v2.json` for zero-latency SSR + `/data/passenger_manifest_v2.json` fetched asynchronously for Ch 10 Manifest Ledger), generated `/opengraph-image`, `/robots.txt`, `/sitemap.xml`, OWASP HTTP security headers & CSP (`web/next.config.ts`), Vercel root framework configuration (`web/vercel.json`), and configurable `NEXT_PUBLIC_SITE_URL` (`web/.env.example`).
+   ```powershell
+   $env:NEXT_PUBLIC_SITE_URL="https://your-domain.vercel.app"   # optional canonical override
+   npm --prefix web run typecheck
+   npm --prefix web run build
+   npm --prefix web run start   # Serves local production build at http://localhost:3000
+   ```
 
 ## 2. Environment Configuration & Runtime Requirements
 * **OS Verified:** Windows (`C:\Users\Lenovo\Downloads\titanic`) + Linux-compatible path discovery (`/kaggle/input/titanic`, `/kaggle/working`).

@@ -5,11 +5,12 @@ The project implements a **staged, batch-oriented tabular ML architecture** deli
 1. **CLI Script (`titanic_pipeline.py`):** Modular, stage-selectable Python execution engine (`1,159` lines) writing reproducible reports, charts, and submissions to `outputs/` and root `submission.csv`.
 2. **Kaggle-Ready Notebook (`titanic_master_notebook.ipynb`):** Standalone, executed Jupyter notebook mirroring all four stages with inline visualizations and automatic `/kaggle/input/titanic` vs local path resolution.
 
-3. **Deep EDA Suite (`src/eda/` & `notebooks/titanic_deep_eda.ipynb`):** Independent, zero-mutation 5-module statistical investigation & storytelling suite writing 10 publication PNGs (`reports/figures/`), 3 offline Plotly HTML explorers (`reports/interactive/`), and 5 evidence-classified reports (`reports/findings/`).
+3. **Deep EDA Suite (`src/eda/` & `notebooks/titanic_deep_eda.ipynb`):** Independent, zero-mutation 6-module statistical investigation & storytelling engine writing 10 PNGs (`reports/figures/`), 3 offline Plotly HTML explorers (`reports/interactive/`), 7 reports (`reports/findings/`), and the schema-versioned `Atlantic Archive` web payload (`web/src/data/atlantic_archive_v1.json`).
+4. **Atlantic Archive Interactive Data Publication (`web/`):** Decoupled Next.js 15 App Router publication (`Node v22.17.0`, `Tailwind CSS 3.4`, `React 19`, custom accessible SVGs, CSS motion system) delivering Stage 6/7 Production Edition (`Chapters 00–12`, Schema `v2.1.0`): SSR-split [`atlantic_archive_core_v2.json`](../web/src/data/atlantic_archive_core_v2.json) + async [`passenger_manifest_v2.json`](../web/public/data/passenger_manifest_v2.json) (`344 KB` initial `index.html`, down `44%` from `618 KB`), dynamic `/opengraph-image`, `/robots.txt`, `/sitemap.xml`, `LOWESS it=0` (`n=714` strict observed denominators), unconditional + `Pclass×Sex` conditional ticket-network permutations (`p < 0.001`), 3-stratum & 6-stratum CMH analyses, and WCAG AA verified contrasts (`>= 4.5:1`).
 
 > **Architecture Status Distinction:**
-> * **Currently Implemented:** Production ML pipeline (`titanic_pipeline.py`, `titanic_master_notebook.ipynb`), Modular Deep EDA Suite (`src/eda/`, `notebooks/titanic_deep_eda.ipynb`, `reports/{figures,interactive,findings}/`), `requirements.txt`, initialized Git repo + `.gitignore`, and automated test suites (`tests/test_titanic_pipeline.py` + `tests/test_eda_*.py`, `12/12` `pytest`, `ruff`, `mypy`).
-> * **Proposed Improvements:** Optional `joblib` model bundle export for decoupling training from batch inference.
+> * **Currently Implemented:** Production ML pipeline (`titanic_pipeline.py`, `titanic_master_notebook.ipynb`), Modular Deep EDA Suite (`src/eda/`, `notebooks/titanic_deep_eda.ipynb`, `reports/`), and **Stage 6.1 / Stage 7 Audited *Atlantic Archive* Web Publication** (`web/` Chapters `00–12`, schema `v2.1.0`, SSR-split core + async manifest, SEO/OG metadata, `next.config.ts` caching/security headers), `requirements.txt`, initialized Git repo + `.gitignore`, and automated `pytest` + `ruff` + `mypy` + `next build` + Chromium Playwright QA.
+> * **Optional / Future:** Auxiliary Kaggle experiment `C6`/`C1b` submission (`reports/findings/07_error_forensics_and_new_candidates.md`) or external hosting deploy (not yet authorized).
 
 ## 2. System Components
 Mapped directly to verified symbols in [`titanic_pipeline.py`](../titanic_pipeline.py):
@@ -28,6 +29,7 @@ Mapped directly to verified symbols in [`titanic_pipeline.py`](../titanic_pipeli
 * **Core Libraries:** `pandas 2.3.3`, `numpy 2.2.4`, `scipy 1.15.2`, `scikit-learn 1.6.1`
 * **Gradient Boosting:** `lightgbm 4.6.0`, `xgboost 3.0.5`, `catboost 1.2.8`
 * **Visualization, Statistics & Network Stack:** `matplotlib 3.10.6`, `seaborn 0.13.2`, `plotly 6.3.1`, `statsmodels 0.14.5`, `shap 0.52.0`, `missingno 0.5.2`, `networkx 3.5`, `nbformat 5.10.4`, `nbconvert 7.16.6`
+* **Editorial Web Application (`web/`):** `Node v22.17.0` (`npm 11.4.2`), `Next.js 15.5.29` (`App Router`), `React 19`, `TypeScript 5.8`, `Tailwind CSS 3.4` (`116 kB` static First Load JS)
 
 ## 4. Data Flow
 ```mermaid
@@ -78,14 +80,17 @@ C:\Users\Lenovo\Downloads\titanic\
 ├── submission.csv                   # Final ensemble submission (root output)
 ├── README.md                        # Project overview & quick start
 ├── src/
-│   └── eda/                         # 5-module reusable Deep EDA, inference & visualization package
+│   └── eda/                         # 6-module reusable Deep EDA, inference, web-compiler & plotting package
+├── web/                             # Atlantic Archive editorial publication (Next.js App Router, Stage 5 prototype)
+│   ├── public/images/               # Verified public-domain 1912 Wikimedia archival plates
+│   └── src/                         # Editorial components, exact parity stats, versioned JSON data & provenance
 ├── notebooks/
 │   └── titanic_deep_eda.ipynb       # Executed narrative-driven Deep EDA & storytelling notebook
 ├── reports/
 │   ├── figures/                     # 10 publication PNGs (01-10)
 │   ├── interactive/                 # 3 offline-bundled Plotly HTML explorers (01-03)
-│   └── findings/                    # 5 Markdown synthesis & ML handoff reports (01-05)
-├── tests/                           # 12 automated pytest verification tests (ML + EDA Stages 2-5)
+│   └── findings/                    # 7 Markdown synthesis, ablation & forensics reports (01-07)
+├── tests/                           # 14 automated pytest verification tests (ML, EDA Stages 2-5 & TS-Python parity)
 ├── docs/                            # Structured Vibe Coding documentation suite
 ├── outputs/
 │   ├── eda_summary.md               # Statistical EDA summary

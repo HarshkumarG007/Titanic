@@ -95,3 +95,15 @@
   2. **Robust Binary Smoothing (`LOWESS it=0`):** Standard `statsmodels.lowess(..., it=3)` zero-weighted binary `0/1` curves on male/skewed subgroups to flat `0.0`; switching to `it=0` restored unbiased survival trends across continuous `Age`.
   3. **Honest Imputation Transparency & Offline Interactive HTMLs:** Defaulted interactive scatter exploration to observed Ages (`n=714`) with explicit dropdown overlay for `177` `Pclass × Sex` medians, and compiled all 3 Plotly HTMLs with `include_plotlyjs=True` so local `file://` inspection works offline.
 * **Current Status:** Implemented, verified (`12/12` `pytest`, `ruff` 0, `mypy` 0, `nbconvert` clean), and summarized in [`reports/findings/05_eda_conclusions_and_ml_handoff.md`](../reports/findings/05_eda_conclusions_and_ml_handoff.md).
+
+---
+
+### ADR-008: Decoupled Python JSON Compiler + Custom Lightweight Next.js *Atlantic Archive* Publication (`web/`)
+* **Date:** 2026-12-07
+* **Context:** Transforming the validated Titanic EDA investigation into an interactive, editorial digital exhibition ("Titanic: Beyond the Numbers") required rich typography (`Cormorant Garamond`, `Inter`, `IBM Plex Mono`), alternating `#091522` Midnight Navy and `#F4EFE5` Warm Ivory pacing, verified 1912 archival imagery, sub-100ms interactive subgroup filtering, and strict mathematical fidelity without deploying a separate Python microservice.
+* **Alternatives Considered:**
+  1. Pure `Streamlit` (`1.64.0`) app: constrained by server reruns, boxed iframes, and generic analytics styling.
+  2. Next.js + live `FastAPI` microservice: unnecessary backend ops, CORS, and cold-start overhead for static `n=891` training observations.
+  3. **Decoupled Python Compiler (`src/eda/export_web_archive.py` $\rightarrow$ `atlantic_archive_v1.json`) + Minimal Next.js 15 App Router Frontend (`web/`):** Precomputes authoritative `scipy`/`statsmodels` data summaries and curated presets in Python; pairs custom accessible `<svg>` charts & pure CSS (`cubic-bezier(0.16, 1, 0.3, 1)`, reduced-motion aware) instead of heavyweight `framer-motion` or `plotly.js`; enforces exact client-side subgroup filtering parity via unit-tested log-factorial two-sided Fisher exact and Wilson score routines (`tests/test_web_archive_contract.py` proving `< 1e-9` parity in Node.js).
+* **Selected Approach:** Option 3 (`129 kB` static First Load JS in complete `v2.0.0` edition).
+* **Current Status:** Stage 6 Full Scientific Edition (`Ch 00–12`, `v2.0.0`) implemented, SciPy/statsmodels parity-tested (`test_web_archive_contract.py`), built cleanly (`next build`), and visually verified via headless Chromium across all 5 desktop/tablet/mobile viewports (`0px` overflow, `0` console errors).
