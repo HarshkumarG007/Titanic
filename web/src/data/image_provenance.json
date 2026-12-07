@@ -1,0 +1,26 @@
+[
+  {
+    "local_path": "/images/rms-titanic-departure-1912.jpg",
+    "commons_title": "File:RMS_Titanic_3.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg",
+    "resolved_source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/RMS_Titanic_3.jpg/1920px-RMS_Titanic_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Francis Godolphin Osbourne Stuart (1843-1923)",
+    "date": "10 April 1912",
+    "license": "Public domain (PD-old / PD-PDMark)",
+    "alt": "Archival 1912 black-and-white photograph by F.G.O. Stuart of the RMS Titanic steaming out from Southampton harbor on her maiden voyage.",
+    "width_px": 1920,
+    "height_px": 1412
+  },
+  {
+    "local_path": "/images/titanic-southampton-dock-1912.jpg",
+    "commons_title": "File:Titanic_in_Southampton.jpg",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Titanic_in_Southampton.jpg",
+    "resolved_source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Titanic_in_Southampton.jpg/1920px-Titanic_in_Southampton.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "author": "Unknown photographer (1912 archival print)",
+    "date": "10 April 1912",
+    "license": "Public domain (PD-1923 / PD-UK-unknown)",
+    "alt": "Archival 1912 photograph of the RMS Titanic berthed along the Southampton docks prior to departure.",
+    "width_px": 1920,
+    "height_px": 1206
+  }
+]
