@@ -38,8 +38,14 @@ export function Chapter10To12ArchiveAndVerdict({ data }: Chapter10To12Props) {
     };
   }, []);
 
-  const records: TrainManifestRecord[] = manifestData?.records ?? [];
-  const test_records: TestManifestRecord[] = manifestData?.test_records ?? [];
+  const records: TrainManifestRecord[] = useMemo(
+    () => manifestData?.records ?? [],
+    [manifestData],
+  );
+  const test_records: TestManifestRecord[] = useMemo(
+    () => manifestData?.test_records ?? [],
+    [manifestData],
+  );
 
   const [splitMode, setSplitMode] = useState<"train" | "test">("train");
   const [searchQuery, setSearchQuery] = useState("");
