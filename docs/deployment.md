@@ -3,9 +3,10 @@
 ## 1. Deployment Strategy
 This repository supports **two complementary targets**:
 1. **Batch ML & Competition Pipeline (`titanic_pipeline.py` & `titanic_master_notebook.ipynb`):** Regenerates EDA reports, model diagnostics, and [`submission.csv`](../submission.csv) (`0.79186` Public LB) locally or in Kaggle Notebooks (`/kaggle/input/titanic`, `/kaggle/working`).
-2. **The Atlantic Archive Web Application (`web/` — `Next.js 15` App Router, Vercel-Ready Configurable):** Serves Chapters `00–12` using split static JSON payloads (`src/data/atlantic_archive_core_v2.json` for zero-latency SSR + `/data/passenger_manifest_v2.json` fetched asynchronously for Ch 10 Manifest Ledger), generated `/opengraph-image`, `/robots.txt`, `/sitemap.xml`, OWASP HTTP security headers & CSP (`web/next.config.ts`), Vercel root framework configuration (`web/vercel.json`), and configurable `NEXT_PUBLIC_SITE_URL` (`web/.env.example`).
+2. **The Atlantic Archive Web Application (`web/` — `Next.js 16.5.0` App Router + Turbopack, Vercel-Ready Configurable):** Serves Chapters `00–12` using split static JSON payloads (`src/data/atlantic_archive_core_v2.json` for zero-latency SSR + `/data/passenger_manifest_v2.json` fetched asynchronously for Ch 10 Manifest Ledger), generated `/opengraph-image`, `/robots.txt`, `/sitemap.xml`, standalone ESLint 9 (`"lint": "eslint ."`), OWASP HTTP security headers & CSP (`web/next.config.ts`), Vercel root framework configuration (`web/vercel.json`), and configurable `NEXT_PUBLIC_SITE_URL` (`web/.env.example`).
    ```powershell
    $env:NEXT_PUBLIC_SITE_URL="https://your-domain.vercel.app"   # optional canonical override
+   npm --prefix web run lint
    npm --prefix web run typecheck
    npm --prefix web run build
    npm --prefix web run start   # Serves local production build at http://localhost:3000

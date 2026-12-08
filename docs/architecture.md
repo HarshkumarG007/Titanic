@@ -81,7 +81,7 @@ C:\Users\Lenovo\Downloads\titanic\
 ├── README.md                        # Project overview & quick start
 ├── src/
 │   └── eda/                         # 6-module reusable Deep EDA, inference, web-compiler & plotting package
-├── web/                             # Atlantic Archive editorial publication (Next.js App Router, Stage 5 prototype)
+├── web/                             # Atlantic Archive editorial publication (Next.js 16.5.0 Turbopack + ESLint 9)
 │   ├── public/images/               # Verified public-domain 1912 Wikimedia archival plates
 │   └── src/                         # Editorial components, exact parity stats, versioned JSON data & provenance
 ├── notebooks/
@@ -89,7 +89,7 @@ C:\Users\Lenovo\Downloads\titanic\
 ├── reports/
 │   ├── figures/                     # 10 publication PNGs (01-10)
 │   ├── interactive/                 # 3 offline-bundled Plotly HTML explorers (01-03)
-│   └── findings/                    # 7 Markdown synthesis, ablation & forensics reports (01-07)
+│   └── findings/                    # 9 Markdown analysis, audit & migration reports (01-09)
 ├── tests/                           # 14 automated pytest verification tests (ML, EDA Stages 2-5 & TS-Python parity)
 ├── docs/                            # Structured Vibe Coding documentation suite
 ├── outputs/
