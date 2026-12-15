@@ -76,3 +76,13 @@ Validating the two strongest new candidate designs over `50` stratified folds + 
 - **Two Concrete Candidate Submissions Designed:**
   1. **`C1b (Top-6 w/ RF — Drop ExtraTrees & XGBoost)`:** Cleanest variance-reduction upgrade (**`0.8557`** 50-fold Acc, **`0.8474`** SGKF10, **`0.8957`** AUC — strictly beats `Ctrl` on every 50-fold metric, worth testing with `30`-fold bagging).
   2. **`C6 (Top-6 w/ RF + Forensic Slice Features)`:** Targets the exact `#1/#2` OOF error clusters (**`0.8620`** 10f Acc, **`0.8415`** 50-fold Struct Acc, lowest `5×10` `LogLoss = 0.3596`), flipping `8` high-leverage borderline test rows (`Female P3 Solo S` and `Male P1 <= 40 C`).
+
+---
+
+## 6. Empirical Kaggle LB Verification Outcomes (`2026-12-15`)
+* **`C6` Submitted & Evaluated ([`outputs/submission_c6.csv`](../../outputs/submission_c6.csv), `Submission ref: 59908250`):**
+  * **Local 30-Fold (`3×10`) Metrics:** `10f Rep0 Acc = 0.8620`, `3×10 Bagged OOF Acc = 0.8519`, `AUC = 0.8945`, `LL = 0.3577`, `3×10 Struct Mean Acc = 0.8410` (`34.93%` predicted survival, `7` test flips vs. champion: `928, 979, 1017, 1030, 1091, 1160` $\rightarrow$ `0`; `960` $\rightarrow$ `1`).
+  * **Kaggle Public LB Score:** **`0.78468`** (`-0.00718` vs. champion **`0.79186`**), demonstrating that adding OOF-derived forensic slice indicators overfit training partitions relative to the unseen test distribution.
+* **`C1b` Generated (`3×10` Bagged, [`outputs/submission_c1b_30f.csv`](../../outputs/submission_c1b_30f.csv)):**
+  * **Local 30-Fold Metrics:** `10f Rep0 Acc = 0.8608`, `3×10 Bagged OOF Acc = 0.8530`, `AUC = 0.8954`, `LL = 0.3587`, `3×10 Struct Mean Acc = 0.8391`.
+  * **Test Diff vs. `0.79186` Champion:** **`0` passenger differences** across all `418` rows (`151/418`, `36.12%` predicted survival), confirming no separate submission needed and keeping [`titanic_pipeline.py`](../../titanic_pipeline.py) and [`submission.csv`](../../submission.csv) (`ref: 59457892`, **`0.79186`**) intact as the active champion.
