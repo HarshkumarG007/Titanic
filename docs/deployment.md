@@ -3,7 +3,8 @@
 ## 1. Deployment Strategy
 This repository supports **two complementary targets**:
 1. **Batch ML & Competition Pipeline (`titanic_pipeline.py` & `titanic_master_notebook.ipynb`):** Regenerates EDA reports, model diagnostics, and [`submission.csv`](../submission.csv) (`0.79186` Public LB) locally or in Kaggle Notebooks (`/kaggle/input/titanic`, `/kaggle/working`).
-2. **The Atlantic Archive Web Application (`web/` — `Next.js 16.5.0` App Router + Turbopack, Vercel-Ready Configurable):** Serves Chapters `00–12` using split static JSON payloads (`src/data/atlantic_archive_core_v2.json` for zero-latency SSR + `/data/passenger_manifest_v2.json` fetched asynchronously for Ch 10 Manifest Ledger), generated `/opengraph-image`, `/robots.txt`, `/sitemap.xml`, standalone ESLint 9 (`"lint": "eslint ."`), OWASP HTTP security headers & CSP (`web/next.config.ts`), Vercel root framework configuration (`web/vercel.json`), and configurable `NEXT_PUBLIC_SITE_URL` (`web/.env.example`).
+2. **The Atlantic Archive Web Application (`web/` — `Next.js 16.5.0` App Router + Turbopack, Hosted on Vercel):** Serves Chapters `00–12` using split static JSON payloads (`src/data/atlantic_archive_core_v2.json` for zero-latency SSR + `/data/passenger_manifest_v2.json` fetched asynchronously for Ch 10 Manifest Ledger), generated `/opengraph-image`, `/robots.txt`, `/sitemap.xml`, dynamic `VERCEL_URL` / `NEXT_PUBLIC_SITE_URL` resolution ([`web/src/lib/siteUrl.ts`](../web/src/lib/siteUrl.ts)), standalone ESLint 9 (`"lint": "eslint ."`), OWASP HTTP security headers & CSP (`web/next.config.ts`), Vercel root framework configuration (`web/vercel.json`), and configurable `NEXT_PUBLIC_SITE_URL` (`web/.env.example`).
+   * **Deployed Vercel Target (SSO-Protected):** Project `titanic` (`prj_Lxr6Hz1F9SLSWzcQmGEPKAOQaR53`, root [`web/`](../web), team `harsh-kumar-g`), deployment `dpl_2CvxGJhN2c9kh2NMh6wpsEimGk3T` (`READY` on `iad1`), aliases `https://titanic-five-omega.vercel.app` & `https://titanic-e3ul54w4n-harsh-kumar-g.vercel.app` (`ssoProtection: enabled`, `x-robots-tag: noindex`, awaiting explicit public release approval / custom domain).
    ```powershell
    $env:NEXT_PUBLIC_SITE_URL="https://your-domain.vercel.app"   # optional canonical override
    npm --prefix web run lint
@@ -68,4 +69,4 @@ Optional boosting imports (`lightgbm`, `xgboost`, `catboost`) still degrade grac
 ## 8. Deployment Limitations
 * Not designed for real-time single-passenger HTTP inference (transductive `TicketGroupSize`/`CohortSize` maps assume full manifest batch access).
 * Kaggle CLI commands require network access (outside Standard Sandbox Mode) and daily submission quotas apply (`10/day`; `9` remaining on `2026-12-15`).
-* Vercel preview deployment requires installing the Vercel plugin (`antigravity-plugins-partners/plugin/vercel-plugin`) or local `vercel` CLI authentication (`vercel` is not currently installed globally).
+* Live Vercel project `titanic` (`https://titanic-five-omega.vercel.app`) enforces default Vercel SSO Protection (`ssoProtection: enabled`, no custom public domain attached) until explicit public release sign-off.
