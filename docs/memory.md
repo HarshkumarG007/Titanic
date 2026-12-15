@@ -6,7 +6,7 @@
 * **Entrypoints:** [`titanic_pipeline.py`](../titanic_pipeline.py) (local CLI script) and [`titanic_master_notebook.ipynb`](../titanic_master_notebook.ipynb) (executed Kaggle-ready notebook).
 
 ## 2. Current Development Phase & Status
-* **Active Phase:** Phase 19 Protected Vercel Deployment Complete & Verified — `titanic` (`prj_Lxr6Hz1F9SLSWzcQmGEPKAOQaR53`, `dpl_2CvxGJhN2c9kh2NMh6wpsEimGk3T`) built cleanly on Vercel (`iad1`), resolving dynamic `VERCEL_URL` metadata (`https://titanic-five-omega.vercel.app`, `ssoProtection: enabled`), HTTP `200` + live CSP/HSTS across all endpoints; Phase 18 Kaggle experiments complete (`0.79186` champion preserved); awaiting only human NVDA/VoiceOver confirmation and explicit public-release sign-off.
+* **Active Phase:** Phase 19 Portfolio Release Complete — Live at [`https://titanic-five-omega.vercel.app`](https://titanic-five-omega.vercel.app) (`prj_Lxr6Hz1F9SLSWzcQmGEPKAOQaR53`, `HTTP 200` unauthenticated on production `.vercel.app` domain; `ssoProtection: preview` keeps preview builds private; zero custom domain needed), dynamic `VERCEL_PROJECT_PRODUCTION_URL` metadata/robots/sitemap active, CSP/HSTS headers verified, `Next.js 16.5.0` + `ESLint 9` (`0` audit advisories), WAI-ARIA keyboard/AXTree QA passing, and Phase 18 Kaggle experiments complete (`0.79186` champion preserved).
 * **Overall Status:** ML Pipeline (`0.79186` Public LB) & `submission.csv` preserved untouched; `atlantic_archive_v1.json`, `atlantic_archive_core_v2.json` (`172,624` bytes), and `passenger_manifest_v2.json` (`363,384` bytes) independently reproduced from raw CSVs + SciPy/statsmodels contracts; Next.js `16.5.0` (`Turbopack`) + `ESLint 9.39.5` verified cleanly (`0` vulnerabilities, `0` lint/TS/Python issues); SEO/OpenGraph/CSP verified HTTP `200`; Playwright Chrome audit clean across 5 viewports (`0px` overflow, `723/723` visible contrast pass, `0` errors).
 
 ## 3. Completed Tasks (Verified)
@@ -46,8 +46,7 @@
   * Fixed broken Ch 04 Evidence Drawer key (`sex_gap` -> `sex_and_class`), resolved all light/dark WCAG AA palette contrasts (`perishedDark #DF948D`, `perishedInk #8B3224`, `Outcome Unknown #425260`, light-card `text-ocean`), split SSR JSON from Ch 10 async manifest (`/data/passenger_manifest_v2.json`), and added `/opengraph-image`, `/robots.txt`, `/sitemap.xml`, and `next.config.ts` caching/security headers.
 
 ## 4. Pending / Optional Tasks
-* Remaining release gates: human NVDA/VoiceOver audio confirmation on `http://localhost:3000` (or `https://titanic-five-omega.vercel.app`) and explicit sign-off to make Vercel public / attach custom domain.
-* `9` daily Kaggle submissions remain (`2026-12-15`).
+* All engineering, ML, EDA, Next.js 16, security, attribution, and `.vercel.app` portfolio deployment milestones are complete. Optional manual human screen-reader (NVDA/VoiceOver) listening on [`https://titanic-five-omega.vercel.app`](https://titanic-five-omega.vercel.app) can be performed anytime; `9` daily Kaggle submissions remain (`2026-12-15`).
 
 ## 5. Important Technical Decisions (`docs/decisions.md`)
 * `ADR-001`–`ADR-006`: Fold-isolated `TitanicFeatureEngineer` (`NameLen` pruned), `gate_wcb_only=True` preventing `PeerWCG_Rate` from bleeding onto adult men, `Ticket` $\rightarrow$ `CohortKey` $\rightarrow$ `PrefixKey` fallback with self-exclusion prior to group selection, and `Routed Regime Ensemble` routing `HasPeerWCG == 1` to `Cohort-Aware All-8` and `HasPeerWCG == 0` to `Structural-Only All-8`.
