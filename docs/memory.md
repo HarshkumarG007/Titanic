@@ -6,7 +6,7 @@
 * **Entrypoints:** [`titanic_pipeline.py`](../titanic_pipeline.py) (local CLI script) and [`titanic_master_notebook.ipynb`](../titanic_master_notebook.ipynb) (executed Kaggle-ready notebook).
 
 ## 2. Current Development Phase & Status
-* **Active Phase:** Phase 19 Release Candidate (`RC`) — Controlled `next@16.5.0` + `eslint@9.39.5` migration complete (`0` audit advisories via `postcss@8.5.23`, Turbopack build passing, Kaggle dataset & MIT attributions shipped in repo + live app); ML baseline & statistical payloads preserved untouched; awaiting manual NVDA/VoiceOver assistive walkthrough and Vercel deploy approval.
+* **Active Phase:** Phase 19 Release Candidate (`RC`) & Phase 18 Empirical Evaluation Complete — `C6` tested on Kaggle (`ref: 59908250` $\rightarrow$ `0.78468`) and `C1b` verified identical on test predictions (`0` diffs), retaining `0.79186` champion; `Next.js 16.5.0` + `ESLint 9` WAI-ARIA `tablist`/`aria-controls` polish verified via automated keyboard QA; awaiting Vercel plugin/CLI auth and human NVDA/VoiceOver walkthrough.
 * **Overall Status:** ML Pipeline (`0.79186` Public LB) & `submission.csv` preserved untouched; `atlantic_archive_v1.json`, `atlantic_archive_core_v2.json` (`172,624` bytes), and `passenger_manifest_v2.json` (`363,384` bytes) independently reproduced from raw CSVs + SciPy/statsmodels contracts; Next.js `16.5.0` (`Turbopack`) + `ESLint 9.39.5` verified cleanly (`0` vulnerabilities, `0` lint/TS/Python issues); SEO/OpenGraph/CSP verified HTTP `200`; Playwright Chrome audit clean across 5 viewports (`0px` overflow, `723/723` visible contrast pass, `0` errors).
 
 ## 3. Completed Tasks (Verified)
@@ -46,8 +46,8 @@
   * Fixed broken Ch 04 Evidence Drawer key (`sex_gap` -> `sex_and_class`), resolved all light/dark WCAG AA palette contrasts (`perishedDark #DF948D`, `perishedInk #8B3224`, `Outcome Unknown #425260`, light-card `text-ocean`), split SSR JSON from Ch 10 async manifest (`/data/passenger_manifest_v2.json`), and added `/opengraph-image`, `/robots.txt`, `/sitemap.xml`, and `next.config.ts` caching/security headers.
 
 ## 4. Pending / Optional Tasks
-* Follow-up work after commit `7d42aab` completed the controlled `next@16.5.0` + `eslint@9.39.5` migration cleanly; remaining pre-deploy gates are manual NVDA/VoiceOver assistive walkthrough and explicit Vercel launch approval (optional Phase 18 Kaggle submission `C6` also awaits explicit user authorization).
-* `5` daily Kaggle submissions remain (`2026-12-06`).
+* Remaining pre-deploy gates: human NVDA/VoiceOver audio walkthrough on `http://localhost:3000` and Vercel preview/public deployment (requires Vercel plugin or `vercel` CLI authentication).
+* `9` daily Kaggle submissions remain (`2026-12-15`).
 
 ## 5. Important Technical Decisions (`docs/decisions.md`)
 * `ADR-001`–`ADR-006`: Fold-isolated `TitanicFeatureEngineer` (`NameLen` pruned), `gate_wcb_only=True` preventing `PeerWCG_Rate` from bleeding onto adult men, `Ticket` $\rightarrow$ `CohortKey` $\rightarrow$ `PrefixKey` fallback with self-exclusion prior to group selection, and `Routed Regime Ensemble` routing `HasPeerWCG == 1` to `Cohort-Aware All-8` and `HasPeerWCG == 0` to `Structural-Only All-8`.

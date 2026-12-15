@@ -143,17 +143,29 @@ export function PopulationExplorer({ population, totalN }: PopulationExplorerPro
         aria-label="Passenger population dimensions"
         className="mt-4 flex flex-wrap gap-2"
       >
-        {DIMENSION_TABS.map((tab) => {
+        {DIMENSION_TABS.map((tab, tabIdx) => {
           const isActive = tab.key === activeDim;
           return (
             <button
               key={tab.key}
+              id={`population-tab-${tab.key}`}
               role="tab"
               aria-selected={isActive}
+              aria-controls="population-explorer-panel"
               type="button"
               onClick={() => {
                 setActiveDim(tab.key);
                 setSelectedKey(null);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                  e.preventDefault();
+                  const delta = e.key === "ArrowRight" ? 1 : -1;
+                  const nextTab = DIMENSION_TABS[(tabIdx + delta + DIMENSION_TABS.length) % DIMENSION_TABS.length];
+                  setActiveDim(nextTab.key);
+                  setSelectedKey(null);
+                  document.getElementById(`population-tab-${nextTab.key}`)?.focus();
+                }
               }}
               className={`border px-3 py-1.5 font-mono text-xs transition-colors ${
                 isActive
@@ -168,7 +180,12 @@ export function PopulationExplorer({ population, totalN }: PopulationExplorerPro
       </div>
 
       {/* Accessible custom SVG proportional bar explorer */}
-      <div className="mt-5 w-full min-w-0">
+      <div
+        id="population-explorer-panel"
+        role="tabpanel"
+        aria-labelledby={`population-tab-${activeDim}`}
+        className="mt-5 w-full min-w-0"
+      >
         <svg
           viewBox={`0 0 ${chartWidth} ${svgHeight}`}
           className="h-auto w-full max-w-full"
@@ -287,7 +304,6 @@ export function PopulationExplorer({ population, totalN }: PopulationExplorerPro
             );
           })}
         </svg>
-      </div>
 
       {/* Selected bar factual readout strip */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-atlantic/15 pt-3.5 text-xs">
@@ -322,6 +338,7 @@ export function PopulationExplorer({ population, totalN }: PopulationExplorerPro
             Small Sample Caution (n &lt; 15)
           </span>
         )}
+      </div>
       </div>
     </div>
   );

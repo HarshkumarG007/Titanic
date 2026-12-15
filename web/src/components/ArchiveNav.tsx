@@ -154,7 +154,7 @@ export function ArchiveNav({ onOpenEvidence }: EvidenceTriggerProps) {
               ref={indexBtnRef}
               type="button"
               aria-expanded={indexOpen}
-              aria-controls="chapter-index-drawer"
+              aria-controls={indexOpen ? "chapter-index-drawer" : undefined}
               onClick={() => setIndexOpen((prev) => !prev)}
               className="whitespace-nowrap border border-ivory/25 bg-midnight px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ivory/90 transition-colors hover:border-gold hover:text-champagne sm:px-2.5 sm:text-[11px]"
             >
